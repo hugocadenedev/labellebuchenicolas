@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { createAdminSessionToken, requireAdminSession } from "./adminAuth.js";
 import { createStripeCheckoutSession, confirmStripeCheckoutSession, handleStripeWebhook } from "./stripe.js";
 import { appConfig } from "./config.js";
+import { maintenanceGuard } from "./maintenance.js";
 import {
   authenticateAdmin,
   authenticateCustomer,
@@ -40,6 +41,7 @@ const hasFrontendBuild = fs.existsSync(distIndexFile);
 
 app.use(cors());
 app.post("/api/payments/stripe/webhook", express.raw({ type: "application/json" }), handleStripeWebhook);
+app.use(maintenanceGuard);
 app.use(express.json({ limit: jsonBodyLimit }));
 
 const siteOrigin = "https://www.labellebuche.fr";

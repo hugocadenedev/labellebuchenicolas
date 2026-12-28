@@ -8,6 +8,8 @@ function readInt(value, fallback) {
 export const appConfig = {
   port: readInt(process.env.PORT, 3001),
   dataBackend: (process.env.DATA_BACKEND || "mysql").trim().toLowerCase(),
+  // Maintenance active par defaut : MAINTENANCE_MODE=off pour rouvrir la boutique.
+  maintenanceMode: (process.env.MAINTENANCE_MODE || "on").trim().toLowerCase() !== "off",
   appUrl: (process.env.APP_URL || "").trim(),
   admin: {
     sessionSecret: (process.env.ADMIN_SESSION_SECRET || process.env.DB_PASSWORD || "labellebuche-admin-dev-secret").trim(),
